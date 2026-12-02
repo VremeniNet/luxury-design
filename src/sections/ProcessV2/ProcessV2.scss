@@ -1,0 +1,231 @@
+// Desktop experiment only. Existing mobile layout and motion rules stay intact.
+@media (min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+	.process-v2 {
+		&__delivery {
+			background: linear-gradient(155deg, #f8f4ec, #e6ddd0);
+		}
+		&__inner {
+			height: 100%;
+			display: grid;
+			grid-template-rows: auto minmax(0, 1fr);
+			gap: 20px;
+			padding-block: clamp(40px, 7vh, 85px) 100px;
+		}
+		&__intro-wrap {
+			display: grid;
+			min-width: 0;
+		}
+		&__intro {
+			grid-area: 1 / 1;
+			min-width: 0;
+			display: grid;
+			grid-template-columns: 1.2fr 0.8fr;
+			align-items: end;
+			gap: 50px;
+		}
+		&__intro--arrival {
+			opacity: 0;
+			visibility: hidden;
+		}
+		&__intro h2 {
+			font-size: clamp(44px, 5vw, 78px);
+			font-weight: 500;
+			letter-spacing: -0.055em;
+			line-height: 1.05;
+			margin-top: 16px;
+		}
+		&__text {
+			max-width: 380px;
+			padding-bottom: 5px;
+		}
+		&__text h3 {
+			font-size: clamp(20px, 2vw, 30px);
+			letter-spacing: -0.04em;
+			font-weight: 650;
+		}
+		&__text p {
+			font-size: clamp(14px, 1.15vw, 17px);
+			line-height: 1.6;
+			margin-top: 12px;
+			color: #665e51;
+		}
+		&__track {
+			position: relative;
+			min-height: 0;
+			isolation: isolate;
+			overflow: hidden;
+		}
+		&__architecture {
+			position: absolute;
+			width: 100%;
+			height: 85%;
+			left: 0;
+			bottom: 12%;
+			color: #ad9f89;
+			opacity: 0.48;
+			z-index: -1;
+		}
+		&__route {
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 26px;
+			bottom: 12%;
+			transform: translateY(50%);
+			overflow: visible;
+		}
+		&__route-base,
+		&__route-active {
+			fill: none;
+			stroke-dasharray: 6 8;
+			stroke-width: 2;
+			stroke-linecap: round;
+		}
+		&__route-base {
+			stroke: #baac95;
+			opacity: 0.55;
+		}
+		&__route-active {
+			stroke: #9e7940;
+		}
+		&__truck {
+			position: absolute;
+			width: 43%;
+			aspect-ratio: 1923 / 818;
+			bottom: 12%;
+			left: 1%;
+			transform: translateY(1%);
+			z-index: 1;
+		}
+		&__body,
+		&__wheel {
+			position: absolute;
+			display: block;
+			max-width: none;
+			pointer-events: none;
+			user-select: none;
+		}
+		&__body {
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+		}
+		&__wheel {
+			width: 12.6885%;
+			height: auto;
+			aspect-ratio: 1;
+		}
+		&__wheel--back {
+			left: 17.0047%;
+			top: 69.9267%;
+		}
+		&__wheel--front {
+			left: 75.663%;
+			top: 69.6822%;
+		}
+		&__shadow {
+			position: absolute;
+			bottom: 0;
+			left: 8%;
+			width: 87%;
+			height: 5%;
+			border-radius: 50%;
+			background: #41382b;
+			filter: blur(7px);
+			opacity: 0.24;
+		}
+		&__truck-brand {
+			position: absolute;
+			left: 40%;
+			top: 31%;
+			color: #e6c888;
+			font-size: clamp(7px, 1vw, 15px);
+			font-weight: 750;
+			letter-spacing: 0.12em;
+			white-space: nowrap;
+		}
+		&__entrance {
+			position: absolute;
+			right: 0;
+			bottom: 12%;
+			width: 14%;
+			height: 66%;
+			max-height: 340px;
+			opacity: 0;
+			visibility: hidden;
+		}
+		&__entrance--interior {
+            z-index: 0;
+            pointer-events: none;
+        }
+        &__entrance--frame {
+            z-index: 3;
+            pointer-events: none;
+        }
+		&__entrance svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+		&__worker {
+			position: absolute;
+			left: 65%;
+			bottom: 12%;
+			width: 14%;
+			max-width: 210px;
+			aspect-ratio: 1 / 1;
+			z-index: 2;
+			transform: translateX(-50%);
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+		}
+		&__worker-sprite {
+			position: absolute;
+			inset: 0;
+			background-size: 400% 400%;
+			background-position: 0% 0%;
+			background-repeat: no-repeat;
+			background-origin: content-box;
+		}
+		&__worker-shadow {
+			position: absolute;
+			width: 65%;
+			height: 3%;
+			left: 17.5%;
+			bottom: 1%;
+			background: #41382b;
+			border-radius: 50%;
+			filter: blur(4px);
+			opacity: 0.24;
+		}
+		&__origin,
+		&__arrival {
+			position: absolute;
+			bottom: 2%;
+			font-size: 11px;
+			font-weight: 650;
+			letter-spacing: 0.08em;
+			color: #806334;
+		}
+		&__origin {
+			left: 1%;
+			text-transform: uppercase;
+		}
+		&__arrival {
+			right: 2%;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			opacity: 0;
+			visibility: hidden;
+		}
+		&__arrival span {
+			width: 8px;
+			height: 8px;
+			background: #a88448;
+			border-radius: 50%;
+		}
+	}
+}

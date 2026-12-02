@@ -1,0 +1,52 @@
+.engineering {
+  &__measure, &__structure {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    isolation: isolate;
+  }
+  &__drawing, &__structure > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  &__measure { width: min(100%, 82svh); margin-inline: auto; aspect-ratio: 760 / 510; }
+  &__room-line, &__beam { stroke-dasharray: 1 1; }
+  &__installer {
+    position: absolute;
+    bottom: 10%;
+    left: 34%;
+    width: 23%;
+    aspect-ratio: 1;
+    background-size: 400% 400%;
+    background-position: 66.6667% 0%;
+    background-repeat: no-repeat;
+  }
+  &__tag {
+    position: absolute;
+    top: 0;
+    left: 12%;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #806334;
+  }
+  &__structure { width: min(100%, 88svh); margin-inline: auto; background: #f3eadf; border-radius: 14px; padding: 8px 0 14px; }
+  &__legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-inline: 12px;
+  }
+  &__legend-item {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    font-size: 11px;
+    color: #75654e;
+    i { width: 6px; height: 6px; border-radius: 50%; background: #b08a50; }
+  }
+}
+.process-v2__door-leaf { transform-box: fill-box; }
