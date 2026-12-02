@@ -1,0 +1,90 @@
+:root {
+	font-family: 'Manrope Variable', sans-serif;
+
+	--color-dark: #171715;
+	--color-light: #f2efea;
+	--color-gold: #c4a263;
+	--color-muted: #a29c92;
+	--color-white: #ffffff;
+
+	--container-width: 1440px;
+	--container-padding: 48px;
+	--radius: 16px;
+
+	color: var(--color-dark);
+	background: var(--color-light);
+
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+textarea {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--container-width);
+	padding-inline: var(--container-padding);
+	margin-inline: auto;
+}
+
+::selection {
+	color: var(--color-dark);
+	background: var(--color-gold);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-gold);
+	outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+	:root {
+		--container-padding: 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

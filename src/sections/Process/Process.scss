@@ -1,0 +1,140 @@
+.process {
+  background: var(--color-light);
+  color: var(--color-dark);
+
+  &__desktop { display: none; }
+  &__mobile { display: block; padding-block: 64px; }
+  &__eyebrow {
+    color: #806334;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  &__mobile-title {
+    max-width: 580px;
+    margin-top: 16px;
+    font-size: clamp(32px, 7.7vw, 52px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -.05em;
+  }
+  &__steps { list-style: none; padding: 0; margin: 32px 0 0; }
+  &__step { position: relative; padding: 20px 14% 64px; }
+  &__route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    &--reverse { transform: scaleX(-1); }
+    &-base, &-active { fill: none; stroke-dasharray: 4 5; stroke-linecap: round; stroke-width: 1.5px; }
+    &-base { stroke: #cbbba0; opacity: .42; }
+    &-active { stroke: #a7864d; }
+  }
+  &__step-content {
+    position: relative;
+    max-width: 550px;
+    margin-inline: auto;
+    img { width: 100%; height: auto; margin: 12px 0 18px; border-radius: 12px; }
+    h3 { font-size: clamp(19px, 4.7vw, 27px); letter-spacing: -.035em; font-weight: 650; line-height: 1.15; }
+    p { margin-top: 9px; font-size: 14px; line-height: 1.55; color: #615b52; }
+  }
+  &__step-number { color: #806334; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+  &__cta {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 13px 22px;
+    background: #24221f;
+    color: #fff;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+    &:hover { background: var(--color-gold); color: var(--color-dark); }
+  }
+  &__mobile > &__cta { display: flex; width: fit-content; margin-inline: auto; }
+}
+
+@media (min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .process {
+    &__mobile { display: none; }
+    &__desktop {
+      display: block;
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      isolation: isolate;
+      background: #f1e9dd;
+    }
+    &__scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--scene-bg);
+      opacity: 0;
+      visibility: hidden;
+      &:first-child { opacity: 1; visibility: visible; }
+      &--final { color: #f2efea; }
+    }
+    &__scene-inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(30px, 4vw, 72px);
+      padding-block: 70px 116px;
+    }
+    &__copy {
+      position: relative;
+      z-index: 1;
+      h2 {
+        margin-top: 25px;
+        font-size: clamp(44px, 4.5vw, 76px);
+        line-height: 1.07;
+        letter-spacing: -.055em;
+        font-weight: 500;
+      }
+      .process__eyebrow { color: var(--scene-accent); }
+    }
+    &__description { max-width: 410px; margin-top: 25px; font-size: 17px; line-height: 1.65; opacity: .78; }
+    &__copy &__cta { margin-top: 29px; }
+    &__scene--final &__cta { background: var(--color-light); color: var(--color-dark); &:hover { background: var(--color-gold); } }
+    &__figure { margin: 0; min-width: 0; }
+    &__visual {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      img { display: block; width: 100%; height: auto; max-height: 62svh; object-fit: cover; }
+    }
+    &__figure figcaption { margin-top: 14px; font-size: 11px; color: var(--scene-accent); letter-spacing: .08em; }
+    &__controls {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      gap: 20px;
+      color: #f2efea;
+      // A consistent dark control surface remains readable across every scene.
+      &::before { content: ''; position: absolute; inset: -14px var(--container-padding); border-radius: 12px; background: #282520; z-index: -1; }
+    }
+    &__hint, &__skip { display: flex; align-items: center; gap: 9px; font-size: 11px; }
+    &__hint { padding-left: 18px; }
+    &__skip { justify-self: end; padding-right: 18px; &:hover { color: var(--color-gold); } }
+    &__progress { height: 2px; background: #645e52; border-radius: 4px; }
+    &__progress-fill { width: 100%; height: 100%; background: #d3b478; transform: scaleX(0); transform-origin: left center; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process__cta { transition: none; }
+}

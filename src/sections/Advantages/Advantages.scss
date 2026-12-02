@@ -1,0 +1,30 @@
+.advantages {
+  background: var(--color-light);
+  color: var(--color-dark);
+  &__inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 32px; }
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 4px 20px;
+    border-left: 1px solid #d6d0c5;
+    &:first-child { border-left: 0; padding-left: 0; }
+    &:last-child { padding-right: 0; }
+    svg { flex: 0 0 auto; color: #806334; }
+    h2 { font-size: 14px; font-weight: 750; line-height: 1.35; }
+    p { margin-top: 6px; color: #625e56; font-size: 12px; line-height: 1.5; }
+  }
+}
+@media (max-width: 1000px) {
+  .advantages {
+    &__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    &__item, &__item:first-child, &__item:last-child { padding: 0; border: 0; }
+  }
+}
+@media (max-width: 440px) {
+  .advantages {
+    &__inner { grid-template-columns: 1fr; gap: 0; padding-block: 12px; }
+    &__item, &__item:first-child, &__item:last-child { padding: 18px 0; border-bottom: 1px solid #d6d0c5; }
+    &__item:last-child { border-bottom: 0; }
+  }
+}

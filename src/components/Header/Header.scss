@@ -1,0 +1,151 @@
+.header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 20;
+
+	color: var(--color-white);
+
+	&__inner {
+		min-height: 92px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+	}
+
+	&__logo {
+		display: flex;
+		align-items: center;
+		width: 220px;
+		flex-shrink: 0;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			object-fit: contain;
+		}
+	}
+
+	&__nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+
+		a {
+			font-size: 13px;
+			font-weight: 500;
+			white-space: nowrap;
+			transition: color 0.25s ease;
+
+			&:hover {
+				color: var(--color-gold);
+			}
+		}
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 22px;
+	}
+
+	&__phone {
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	&__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+
+		padding: 13px 22px;
+		border-radius: 100px;
+
+		background: var(--color-light);
+		color: var(--color-dark);
+
+		font-size: 13px;
+		font-weight: 700;
+		white-space: nowrap;
+
+		transition: background 0.3s ease;
+
+		&:hover {
+			background: var(--color-gold);
+		}
+	}
+
+	&__menu-button {
+		display: none;
+		padding: 6px;
+		background: transparent;
+		border: 0;
+		color: var(--color-white);
+	}
+}
+
+@media (max-width: 1200px) {
+	.header {
+		&__nav {
+			gap: 18px;
+		}
+
+		&__phone {
+			display: none;
+		}
+	}
+}
+
+@media (max-width: 1000px) {
+	.header {
+		&__inner {
+			min-height: 76px;
+		}
+
+		&__logo {
+			width: 155px;
+			height: 46px;
+		}
+
+		&__actions {
+			display: none;
+		}
+
+		&__menu-button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		&__nav {
+			display: none;
+			position: absolute;
+			top: 76px;
+			left: 20px;
+			right: 20px;
+
+			padding: 28px;
+			border-radius: 16px;
+
+			background: var(--color-dark);
+
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 24px;
+
+			a {
+				font-size: 18px;
+			}
+
+			&--open {
+				display: flex;
+			}
+		}
+	}
+}
