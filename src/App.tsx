@@ -1,4 +1,5 @@
 import Header from './components/Header/Header'
+import ScrollToTop from './components/ScrollToTop/ScrollToTop'
 
 import Hero from './sections/Hero/Hero'
 import Process from './sections/Process/Process'
@@ -21,6 +22,8 @@ export default function App() {
 			</main>
 
 			<SiteEnd />
+
+			<ScrollToTop />
 		</>
 	)
 }

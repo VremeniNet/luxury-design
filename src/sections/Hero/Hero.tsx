@@ -15,7 +15,7 @@ export default function Hero() {
 						Натяжные потолки
 					</div>
 
-					<h1 className='hero__title'>
+					<h1 className='hero__title' tabIndex={-1}>
 						Потолки, которые
 						<br className='hero__break' />
 						создают атмосферу

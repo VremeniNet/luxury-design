@@ -24,7 +24,13 @@ export default function Header() {
 					aria-label='Luxury Design — главная'
 					onClick={() => setMenuOpen(false)}
 				>
-					<img src='/images/brand/logo.webp' alt='Luxury Design' />
+					<img
+						src='/images/brand/logo.webp'
+						alt='Luxury Design'
+						width={660}
+						height={220}
+						decoding='async'
+					/>
 				</a>
 
 				<nav

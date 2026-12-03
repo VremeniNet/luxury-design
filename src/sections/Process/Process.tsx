@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react'
+import { useId, useRef, useSyncExternalStore } from 'react'
 import { ArrowRight } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -13,6 +13,23 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const mobileQuery =
 	'((max-width: 1000px) or (max-height: 599px)) and (prefers-reduced-motion: no-preference)'
+
+const desktopQuery =
+	'(min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)'
+
+function subscribeDesktop(callback: () => void) {
+	const media = window.matchMedia(desktopQuery)
+
+	media.addEventListener('change', callback)
+
+	return () => {
+		media.removeEventListener('change', callback)
+	}
+}
+
+function getDesktopSnapshot() {
+	return window.matchMedia(desktopQuery).matches
+}
 
 function Route({ reverse, last }: { reverse: boolean; last: boolean }) {
 	const maskId = useId()
@@ -67,9 +84,11 @@ function Route({ reverse, last }: { reverse: boolean; last: boolean }) {
 export default function Process() {
 	const root = useRef<HTMLElement>(null)
 
+	const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot)
+
 	useGSAP(
 		() => {
-			if (!root.current) return
+			if (!root.current || isDesktop) return
 			const scope = root.current
 			const media = gsap.matchMedia()
 
@@ -120,7 +139,11 @@ export default function Process() {
 
 			return () => media.revert()
 		},
-		{ scope: root },
+		{
+			scope: root,
+			dependencies: [isDesktop],
+			revertOnUpdate: true,
+		},
 	)
 
 	return (
@@ -130,45 +153,49 @@ export default function Process() {
 			ref={root}
 			aria-label='Как мы работаем'
 		>
-			<ProcessV2 />
+			{isDesktop && <ProcessV2 />}
 
-			<div className='process__mobile container'>
-				<p className='process__eyebrow'>Как мы работаем</p>
-				<h2 className='process__mobile-title'>
-					Весь процесс — просто и прозрачно.
-				</h2>
-				<ol className='process__steps'>
-					{processStages.map((stage, index) => (
-						<li className='process__step' key={stage.image}>
-							<Route
-								reverse={index % 2 !== 0}
-								last={index === processStages.length - 1}
-							/>
-							<div className='process__step-content'>
-								<span className='process__step-number'>0{index + 1} / 05</span>
-								<img
-									src={stage.image}
-									alt={stage.alt}
-									width={index === 4 ? 1400 : 887}
-									height={index === 4 ? 1050 : 444}
-									loading='lazy'
-									decoding='async'
+			{!isDesktop && (
+				<div className='process__mobile container'>
+					<p className='process__eyebrow'>Как мы работаем</p>
+					<h2 className='process__mobile-title'>
+						Весь процесс — просто и прозрачно.
+					</h2>
+					<ol className='process__steps'>
+						{processStages.map((stage, index) => (
+							<li className='process__step' key={stage.image}>
+								<Route
+									reverse={index % 2 !== 0}
+									last={index === processStages.length - 1}
 								/>
-								<h3>{stage.shortTitle}</h3>
-								<p>{stage.description}</p>
-							</div>
-						</li>
-					))}
-				</ol>
-				<a
-					className='process__cta'
-					href={company.messengers.telegram}
-					target='_blank'
-					rel='noopener noreferrer'
-				>
-					Записаться на замер <ArrowRight size={18} aria-hidden='true' />
-				</a>
-			</div>
+								<div className='process__step-content'>
+									<span className='process__step-number'>
+										0{index + 1} / 05
+									</span>
+									<img
+										src={stage.image}
+										alt={stage.alt}
+										width={index === 4 ? 1400 : 887}
+										height={index === 4 ? 1050 : 444}
+										loading='lazy'
+										decoding='async'
+									/>
+									<h3>{stage.shortTitle}</h3>
+									<p>{stage.description}</p>
+								</div>
+							</li>
+						))}
+					</ol>
+					<a
+						className='process__cta'
+						href={company.messengers.telegram}
+						target='_blank'
+						rel='noopener noreferrer'
+					>
+						Записаться на замер <ArrowRight size={18} aria-hidden='true' />
+					</a>
+				</div>
+			)}
 		</section>
 	)
 }
