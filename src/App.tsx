@@ -1,5 +1,6 @@
 import Header from './components/Header/Header'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop'
+import ImagePreloader from './components/ImagePreloader/ImagePreloader'
 
 import Hero from './sections/Hero/Hero'
 import Process from './sections/Process/Process'
@@ -24,6 +25,7 @@ export default function App() {
 			<SiteEnd />
 
 			<ScrollToTop />
+			<ImagePreloader />
 		</>
 	)
 }
