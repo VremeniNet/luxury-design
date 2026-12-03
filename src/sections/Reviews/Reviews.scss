@@ -1,0 +1,665 @@
+.reviews {
+	background: #24221f;
+	color: var(--color-light);
+
+	padding-block: 60px;
+
+	&__inner {
+		display: grid;
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(0, 2.6fr)
+			minmax(0, 0.9fr);
+
+		align-items: stretch;
+		gap: 16px;
+	}
+
+	&__intro {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-width: 0;
+
+		padding-right: 22px;
+
+		h2 {
+			font-size: clamp(30px, 2.8vw, 44px);
+			font-weight: 500;
+			line-height: 1.12;
+			letter-spacing: -0.05em;
+		}
+	}
+
+	&__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		margin-bottom: 20px;
+
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #c4a878;
+
+		span {
+			width: 22px;
+			height: 1px;
+			background: #c4a878;
+		}
+	}
+
+	// Рейтинг компании.
+
+	&__rating {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+
+		margin-top: 26px;
+	}
+
+	&__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+
+		strong {
+			font-size: 20px;
+			font-weight: 750;
+			letter-spacing: -0.04em;
+		}
+	}
+
+	&__brand-icon {
+		display: grid;
+		place-items: center;
+
+		width: 30px;
+		height: 30px;
+
+		border-radius: 6px;
+		background: #75b936;
+		color: #fff;
+	}
+
+	&__rating-info {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	&__rating-top {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		strong {
+			font-size: 19px;
+			font-weight: 650;
+		}
+	}
+
+	&__stars {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+
+		color: #c49a46;
+	}
+
+	&__rating-count {
+		font-size: 11px;
+		color: #b6afa4;
+	}
+
+	&__note {
+		margin-top: 10px;
+
+		font-size: 10px;
+		line-height: 1.5;
+		color: #a9a196;
+	}
+
+	// Карточки отзывов.
+
+	&__cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+
+		min-width: 0;
+	}
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+
+		min-width: 0;
+		min-height: 250px;
+
+		padding: 22px;
+
+		border: 1px solid #dcd5ca;
+		border-radius: 12px;
+
+		background: #f0ece5;
+		color: #24221f;
+
+		animation: reviews-appear 0.4s ease both;
+	}
+
+	&__card-header {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 10px;
+
+		margin-bottom: 18px;
+	}
+
+	&__avatar {
+		display: grid;
+		place-items: center;
+
+		width: 42px;
+		height: 42px;
+		flex-shrink: 0;
+
+		overflow: hidden;
+		border-radius: 50%;
+
+		background: #ddd2c0;
+		color: #806334;
+
+		font-size: 17px;
+		font-weight: 650;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__author {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		flex: 1;
+
+		min-width: 0;
+
+		h3 {
+			font-size: 14px;
+			font-weight: 700;
+			line-height: 1.3;
+			overflow-wrap: anywhere;
+		}
+
+		span {
+			font-size: 10px;
+			color: #82786a;
+		}
+	}
+
+	&__date {
+		margin-left: auto;
+
+		font-size: 10px;
+		color: #82786a;
+	}
+
+	&__text {
+		flex: 1;
+
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 5;
+
+		overflow: hidden;
+		overflow-wrap: anywhere;
+
+		font-size: 14px;
+		line-height: 1.65;
+		color: #413c34;
+	}
+
+	&__photos {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 7px;
+
+		margin-top: 18px;
+
+		a {
+			display: block;
+			overflow: hidden;
+
+			aspect-ratio: 4 / 3;
+			border-radius: 6px;
+
+			background: #d7cfc2;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+
+			object-fit: cover;
+			object-position: 50% 20%;
+
+			transition: transform 0.5s ease;
+		}
+
+		a:hover img {
+			transform: scale(1.07);
+		}
+	}
+
+	&__original {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		gap: 5px;
+
+		margin-top: 14px;
+
+		font-size: 11px;
+		color: #806334;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	// Карточка перехода в 2ГИС.
+
+	&__all {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 22px;
+
+		min-width: 0;
+		padding: 24px 12px;
+
+		border: 1px solid #d5ccbd;
+		border-radius: 12px;
+
+		background: #e4dcd0;
+		color: #24221f;
+
+		text-align: center;
+
+		transition:
+			background 0.35s ease,
+			border-color 0.35s ease;
+
+		&:hover {
+			background: #d6c6ab;
+			border-color: #b6a17e;
+
+			.reviews__all-icon {
+				transform: rotate(90deg);
+			}
+		}
+	}
+
+	&__all-icon {
+		display: grid;
+		place-items: center;
+
+		width: 52px;
+		height: 52px;
+
+		border: 1px solid #948572;
+		border-radius: 50%;
+
+		transition: transform 0.4s ease;
+	}
+
+	&__all-text {
+		font-size: 13px;
+		font-weight: 650;
+		line-height: 1.6;
+
+		svg {
+			display: inline-block;
+			vertical-align: middle;
+			margin-left: 5px;
+		}
+	}
+
+	// Навигация.
+
+	&__navigation {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		margin-top: 24px;
+	}
+
+	&__counter {
+		margin-right: 10px;
+
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		color: #b6afa4;
+	}
+
+	&__arrow {
+		display: grid;
+		place-items: center;
+
+		width: 36px;
+		height: 36px;
+		flex-shrink: 0;
+
+		padding: 0;
+
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 50%;
+
+		background: transparent;
+		color: #f0ece5;
+		cursor: pointer;
+
+		transition:
+			background 0.25s ease,
+			color 0.25s ease,
+			border-color 0.25s ease;
+
+		&--next {
+			background: #f0ece5;
+			color: #24221f;
+		}
+
+		&:hover {
+			background: #c4a878;
+			border-color: #c4a878;
+			color: #24221f;
+		}
+	}
+}
+
+@keyframes reviews-appear {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+// Планшеты и небольшие ноутбуки.
+
+@media (max-width: 1200px) {
+	.reviews {
+		&__inner {
+			grid-template-columns:
+				minmax(0, 3fr)
+				minmax(0, 1fr);
+
+			gap: 20px;
+		}
+
+		&__intro {
+			grid-column: 1 / -1;
+			padding-right: 0;
+		}
+
+		&__intro h2 br {
+			display: none;
+		}
+
+		&__rating {
+			margin-top: 18px;
+		}
+	}
+}
+
+// Мобильная версия.
+
+@media (max-width: 768px) {
+	.reviews {
+		padding-block: 40px;
+
+		&__inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 20px;
+		}
+
+		&__intro h2 {
+			font-size: clamp(32px, 8vw, 42px);
+		}
+
+		&__eyebrow {
+			margin-bottom: 16px;
+		}
+
+		&__cards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		&__card {
+			min-height: 230px;
+			padding: 20px;
+
+			&:nth-child(2) {
+				display: none;
+			}
+		}
+
+		&__all {
+			flex-direction: row;
+			justify-content: flex-start;
+			gap: 16px;
+
+			padding: 18px 22px;
+
+			text-align: left;
+		}
+
+		&__all-icon {
+			width: 40px;
+			height: 40px;
+			flex-shrink: 0;
+		}
+
+		&__all-text br {
+			display: none;
+		}
+
+		&__navigation {
+			margin-top: 20px;
+		}
+
+		&__arrow {
+			width: 42px;
+			height: 42px;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reviews * {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.reviews__photos a:hover img,
+	.reviews__all:hover .reviews__all-icon {
+		transform: none;
+	}
+}
+
+// Общая композиция отзывов и футера.
+
+.site-end .reviews {
+	background: transparent;
+
+	padding-block: 42px 32px;
+
+	&__inner {
+		align-items: stretch;
+		gap: 16px;
+	}
+
+	&__intro {
+		padding-right: 12px;
+
+		h2 {
+			font-size: clamp(27px, 2.1vw, 36px);
+			line-height: 1.12;
+			letter-spacing: -0.045em;
+		}
+	}
+
+	&__eyebrow {
+		margin-bottom: 16px;
+	}
+
+	&__rating {
+		margin-top: 20px;
+		gap: 14px;
+	}
+
+	&__brand {
+		strong {
+			font-size: 19px;
+		}
+	}
+
+	&__navigation {
+		margin-top: 16px;
+	}
+
+	&__arrow {
+		width: 32px;
+		height: 32px;
+	}
+
+	&__card {
+		min-height: 210px;
+		padding: 18px;
+
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 12px;
+
+		background: linear-gradient(145deg, #f4f0e9, #e7e0d5);
+
+		box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+	}
+
+	&__card-header {
+		margin-bottom: 12px;
+		gap: 9px;
+	}
+
+	&__avatar {
+		width: 36px;
+		height: 36px;
+	}
+
+	&__text {
+		flex: 0 1 auto;
+
+		font-size: 14px;
+		line-height: 1.55;
+
+		-webkit-line-clamp: 4;
+	}
+
+	&__photos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		margin-top: 12px;
+
+		a {
+			width: 78px;
+			height: 54px;
+			aspect-ratio: auto;
+		}
+	}
+
+	&__original {
+		margin-top: auto;
+		padding-top: 12px;
+	}
+
+	&__all {
+		gap: 16px;
+		padding: 18px 12px;
+
+		border-radius: 12px;
+
+		background: linear-gradient(150deg, #e9e2d7, #d9d0c2);
+	}
+
+	&__all-icon {
+		width: 44px;
+		height: 44px;
+	}
+
+	&__all-text {
+		font-size: 12px;
+	}
+}
+
+@media (min-width: 1201px) {
+	.site-end .reviews {
+		&__inner {
+			grid-template-columns:
+				minmax(240px, 1.1fr)
+				minmax(0, 2.9fr)
+				minmax(145px, 0.75fr);
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.site-end .reviews {
+		padding-block: 36px 24px;
+
+		&__inner {
+			gap: 18px;
+		}
+
+		&__intro {
+			h2 {
+				font-size: clamp(30px, 8vw, 40px);
+			}
+		}
+
+		&__card {
+			min-height: 190px;
+			padding: 20px;
+		}
+
+		&__text {
+			display: block;
+			overflow: visible;
+		}
+
+		&__all {
+			padding: 16px 20px;
+		}
+
+		&__arrow {
+			width: 40px;
+			height: 40px;
+		}
+	}
+}

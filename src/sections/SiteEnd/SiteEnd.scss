@@ -1,0 +1,80 @@
+.site-end {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+
+	background: #24221f;
+	color: var(--color-light);
+
+	&__background {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+
+		pointer-events: none;
+		overflow: hidden;
+
+		background:
+			radial-gradient(
+				ellipse at 85% 85%,
+				rgba(156, 112, 62, 0.13),
+				transparent 48%
+			),
+			radial-gradient(
+				ellipse at 30% 100%,
+				rgba(124, 101, 74, 0.1),
+				transparent 45%
+			),
+			linear-gradient(115deg, #1c1b19 0%, #292620 55%, #211e1b 100%);
+
+		// Едва заметная фактура поверхности.
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+
+			background: repeating-linear-gradient(
+				90deg,
+				transparent 0px,
+				transparent 5px,
+				rgba(255, 255, 255, 0.025) 6px,
+				transparent 7px
+			);
+
+			mask-image: linear-gradient(to top, #000, transparent 75%);
+
+			opacity: 0.35;
+		}
+	}
+
+	&__light {
+		position: absolute;
+		left: 0;
+		bottom: 45px;
+
+		display: block;
+
+		width: 100%;
+		height: clamp(180px, 17vw, 290px);
+
+		overflow: visible;
+	}
+
+	&__light-halo {
+		opacity: 0.85;
+	}
+}
+
+@media (max-width: 768px) {
+	.site-end {
+		&__light {
+			left: -30%;
+			bottom: 170px;
+
+			width: 150%;
+			height: 160px;
+
+			opacity: 0.65;
+		}
+	}
+}

@@ -48,7 +48,12 @@ export default function Header() {
 						{company.phone.display}
 					</a>
 
-					<a className='header__button' href='#contacts'>
+					<a
+						className='header__button'
+						href={company.messengers.telegram}
+						target='_blank'
+						rel='noopener noreferrer'
+					>
 						Оставить заявку
 						<ArrowUpRight size={17} />
 					</a>

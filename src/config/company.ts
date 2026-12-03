@@ -9,9 +9,8 @@ export const company = {
 	},
 
 	messengers: {
-		whatsapp: 'https://wa.me/79877739706',
-		telegram: 'https://t.me/+79877739706',
-		max: '',
+		whatsapp: 'https://wa.me/message/B6OCTIJJIZGVC1',
+		telegram: 'https://t.me/luxurydesign56',
 	},
 
 	links: {
