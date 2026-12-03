@@ -162,7 +162,7 @@ export default function Process() {
 				</ol>
 				<a
 					className='process__cta'
-					href={company.messengers.whatsapp}
+					href={company.messengers.telegram}
 					target='_blank'
 					rel='noopener noreferrer'
 				>

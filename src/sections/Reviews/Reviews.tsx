@@ -11,21 +11,28 @@ import {
 
 import { reviews, reviewsSource } from './reviewsData'
 
+import type { Review } from './reviewsData'
+
+import ReviewDialog from './ReviewDialog'
+
 import './Reviews.scss'
 
 function formatDate(value: string) {
-	const date = new Date(value)
-
-	if (Number.isNaN(date.getTime())) {
-		return value
-	}
-
-	return date.toLocaleDateString('ru-RU', {
+	return new Date(value).toLocaleDateString('ru-RU', {
 		day: 'numeric',
 		month: 'long',
 		year: 'numeric',
 		timeZone: 'UTC',
 	})
+}
+
+function getInitials(name: string) {
+	return name
+		.split(' ')
+		.slice(0, 2)
+		.map(part => part.charAt(0))
+		.join('')
+		.toUpperCase()
 }
 
 function Stars({ rating = 5 }: { rating?: number }) {
@@ -44,8 +51,17 @@ function Stars({ rating = 5 }: { rating?: number }) {
 	)
 }
 
+interface SelectedReview {
+	review: Review
+	photoIndex: number
+}
+
 export default function Reviews() {
 	const [activeIndex, setActiveIndex] = useState(0)
+
+	const [selectedReview, setSelectedReview] = useState<SelectedReview | null>(
+		null,
+	)
 
 	const count = reviews.length
 
@@ -59,6 +75,10 @@ export default function Reviews() {
 		{ length: Math.min(2, count) },
 		(_, index) => reviews[(activeIndex + index) % count],
 	)
+
+	const openReview = (review: Review, photoIndex = 0) => {
+		setSelectedReview({ review, photoIndex })
+	}
 
 	return (
 		<section className='reviews' id='reviews' aria-labelledby='reviews-title'>
@@ -136,69 +156,79 @@ export default function Reviews() {
 					</div>
 
 					<div className='reviews__cards' aria-live='polite'>
-						{visibleReviews.map(review => (
-							<article className='reviews__card' key={review.id}>
-								<div className='reviews__card-header'>
-									<div className='reviews__avatar'>
-										{review.avatar ? (
-											<img src={review.avatar} alt='' loading='lazy' />
-										) : (
-											review.name.charAt(0)
-										)}
-									</div>
+						{visibleReviews.map(review => {
+							const visiblePhotos = review.photos.slice(0, 3)
 
-									<div className='reviews__author'>
-										<h3>{review.name}</h3>
+							return (
+								<article className='reviews__card' key={review.id}>
+									<div className='reviews__card-header'>
+										<div className='reviews__avatar'>
+											{review.avatar ? (
+												<img src={review.avatar} alt='' loading='lazy' />
+											) : (
+												getInitials(review.name)
+											)}
+										</div>
 
-										{review.rating !== undefined && (
+										<div className='reviews__author'>
+											<h3>{review.name}</h3>
 											<Stars rating={review.rating} />
-										)}
+										</div>
 
-										{review.isSummary && <span>Краткое содержание</span>}
-									</div>
-
-									{review.date && (
 										<time className='reviews__date' dateTime={review.date}>
 											{formatDate(review.date)}
 										</time>
-									)}
-								</div>
-
-								<p className='reviews__text'>{review.text}</p>
-
-								{!!review.photos?.length && (
-									<div className='reviews__photos'>
-										{review.photos.slice(0, 3).map((photo, index) => (
-											<a
-												href={photo}
-												key={photo}
-												target='_blank'
-												rel='noopener noreferrer'
-												aria-label={`Открыть фотографию ${index + 1}`}
-											>
-												<img
-													src={photo}
-													alt={`Фото из отзыва ${review.name}`}
-													loading='lazy'
-													decoding='async'
-												/>
-											</a>
-										))}
 									</div>
-								)}
 
-								<a
-									className='reviews__original'
-									href={review.url || reviewsSource.url}
-									target='_blank'
-									rel='noopener noreferrer'
-								>
-									{review.url ? 'Оригинал отзыва' : 'Отзывы в 2ГИС'}
+									<p className='reviews__text'>{review.text}</p>
 
-									<ArrowUpRight size={13} />
-								</a>
-							</article>
-						))}
+									<button
+										type='button'
+										className='reviews__read-more'
+										aria-haspopup='dialog'
+										onClick={() => openReview(review)}
+									>
+										Читать полностью
+										<ArrowUpRight size={13} />
+									</button>
+
+									{visiblePhotos.length > 0 && (
+										<div className='reviews__photos'>
+											{visiblePhotos.map((photo, index) => {
+												const showMore = index === 2 && review.photos.length > 3
+
+												return (
+													<button
+														type='button'
+														key={photo}
+														aria-haspopup='dialog'
+														aria-label={
+															showMore
+																? 'Посмотреть остальные фотографии'
+																: `Увеличить фотографию ${index + 1}`
+														}
+														onClick={() => openReview(review, index)}
+													>
+														<img
+															src={photo}
+															alt={`Фото работы ${index + 1}`}
+															loading='lazy'
+															decoding='async'
+														/>
+
+														{showMore && (
+															<span className='reviews__photo-more'>
+																+{review.photos.length - 2}
+															</span>
+														)}
+													</button>
+												)
+											})}
+										</div>
+									)}
+								</article>
+							)
+						})}
 					</div>
 
 					<a
@@ -220,6 +250,14 @@ export default function Reviews() {
 					</a>
 				</div>
 			</div>
+
+			{selectedReview && (
+				<ReviewDialog
+					review={selectedReview.review}
+					initialPhoto={selectedReview.photoIndex}
+					onClose={() => setSelectedReview(null)}
+				/>
+			)}
 		</section>
 	)
 }
