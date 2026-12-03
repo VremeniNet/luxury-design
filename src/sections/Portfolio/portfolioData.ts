@@ -1,4 +1,4 @@
-const basePath = '/images/portfolio'
+const basePath = `${import.meta.env.BASE_URL}images/portfolio`
 
 export const portfolioPhotos = [
 	{

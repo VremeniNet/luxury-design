@@ -15,9 +15,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const desktopQuery =
 	'(min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)'
-const truckPath = '/images/process-v2/truck'
+const truckPath = `${import.meta.env.BASE_URL}images/process-v2/truck`
 const firstStage = processStages[0]
-const workerSprite = '/images/process-v2/worker/walk.webp'
+const workerSprite = `${import.meta.env.BASE_URL}images/process-v2/worker/walk.webp`
 const walkFrameCount = 16
 const walkColumns = 4
 const walkRows = 4

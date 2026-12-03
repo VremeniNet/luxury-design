@@ -25,7 +25,7 @@ export default function Header() {
 					onClick={() => setMenuOpen(false)}
 				>
 					<img
-						src='/images/brand/logo.webp'
+						src={`${import.meta.env.BASE_URL}images/brand/logo.webp`}
 						alt='Luxury Design'
 						width={660}
 						height={220}

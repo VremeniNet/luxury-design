@@ -15,7 +15,7 @@ export const reviewsSource = {
 	count: 75,
 }
 
-const basePath = '/images/reviews'
+const basePath = `${import.meta.env.BASE_URL}images/reviews`
 
 export const reviews: Review[] = [
 	{
