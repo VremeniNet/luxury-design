@@ -92,7 +92,7 @@ export default function Reviews() {
 
 						<h2 id='reviews-title'>
 							Нас рекомендуют
-							<br />в 2ГИС.
+							<br /> в 2ГИС.
 						</h2>
 
 						<div className='reviews__rating'>
