@@ -1,0 +1,111 @@
+
+backend:
+  name: github
+  repo: VremeniNet/luxury-design
+  branch: main
+  auth_methods:
+    - token
+
+site_url: https://vremeninet.github.io/luxury-design/
+display_url: https://vremeninet.github.io/luxury-design/
+
+media_folder: /public/images/portfolio
+public_folder: /images/portfolio
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: portfolio
+    label: Портфолио
+    icon: photo_library
+
+    files:
+      - name: works
+        label: Выполненные работы
+        file: src/content/portfolio.json
+        format: json
+
+        fields:
+          - name: photos
+            label: Фотографии работ
+            label_singular: Фотография
+            widget: list
+            min: 3
+            summary: "{{fields.title}}"
+
+            fields:
+              - name: image
+                label: Фотография
+                widget: image
+
+              - name: title
+                label: Название работы
+                widget: string
+
+              - name: position
+                label: Положение фотографии
+                widget: select
+                default: "50% 20%"
+                options:
+                  - label: Верх
+                    value: "50% 0%"
+                  - label: Ближе к верху
+                    value: "50% 15%"
+                  - label: Стандартное
+                    value: "50% 20%"
+                  - label: Немного ниже
+                    value: "50% 30%"
+                  - label: По центру
+                    value: "50% 50%"
+                  - label: Низ
+                    value: "50% 100%"
+
+  - name: calculator
+    label: Калькулятор
+    icon: calculate
+
+    files:
+      - name: pricing
+        label: Расценки
+        file: src/content/pricing.json
+        format: json
+
+        fields:
+          - name: ceiling
+            label: Стоимость полотна, руб./м²
+            widget: number
+            value_type: int
+            min: 0
+
+          - name: profile
+            label: Алюминиевый багет, руб./м
+            widget: number
+            value_type: int
+            min: 0
+
+          - name: spots
+            label: Точечное освещение, руб./шт.
+            widget: number
+            value_type: int
+            min: 0
+
+          - name: lines
+            label: Световые линии, руб./м
+            widget: number
+            value_type: int
+            min: 0
+
+          - name: perimeter
+            label: Контурная подсветка, руб./м
+            widget: number
+            value_type: int
+            min: 0

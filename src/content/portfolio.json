@@ -1,0 +1,39 @@
+{
+  "photos": [
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-22.webp",
+      "title": "Световые линии на кухне",
+      "position": "50% 20%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-26.webp",
+      "title": "Комбинированное освещение",
+      "position": "50% 30%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-09.webp",
+      "title": "Трековая система и подсветка",
+      "position": "50% 20%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-36.webp",
+      "title": "Световые линии в прихожей",
+      "position": "50% 15%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-17.webp",
+      "title": "Трековое освещение гостиной",
+      "position": "50% 20%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-30.webp",
+      "title": "Освещение кухни",
+      "position": "50% 20%"
+    },
+    {
+      "image": "/images/portfolio/photo_2026-12-02_20-06-33.webp",
+      "title": "Линейное освещение прихожей",
+      "position": "50% 15%"
+    }
+  ]
+}
