@@ -1,3 +1,5 @@
+import pricingData from '../../content/pricing.json'
+
 export type CeilingType = 'matte' | 'satin' | 'gloss'
 
 export type LightingType = 'none' | 'spots' | 'lines' | 'perimeter'
@@ -12,17 +14,17 @@ export const pricing = {
 	isDemoPricing: false,
 
 	ceiling: {
-		matte: 290,
-		satin: 290,
-		gloss: 290,
+		matte: pricingData.ceiling,
+		satin: pricingData.ceiling,
+		gloss: pricingData.ceiling,
 	},
 
-	profile: 200,
+	profile: pricingData.profile,
 
 	lighting: {
-		spots: 550,
-		lines: 3500,
-		perimeter: 800,
+		spots: pricingData.spots,
+		lines: pricingData.lines,
+		perimeter: pricingData.perimeter,
 	},
 }
 

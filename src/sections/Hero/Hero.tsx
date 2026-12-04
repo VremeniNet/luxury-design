@@ -16,8 +16,7 @@ export default function Hero() {
 					</div>
 
 					<h1 className='hero__title' tabIndex={-1}>
-						Потолки, которые
-						<br className='hero__break' />
+						Потолки, которые <br className='hero__break' />
 						создают атмосферу
 					</h1>
 
