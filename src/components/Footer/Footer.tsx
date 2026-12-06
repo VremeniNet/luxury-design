@@ -69,7 +69,7 @@ export default function Footer() {
 				<div className='footer__bottom'>
 					<span>© {new Date().getFullYear()} Luxury Design</span>
 
-					<span>Натяжные потолки и освещение</span>
+					<span>Монтаж натяжных потолков и освещения в Оренбурге</span>
 
 					<a
 						href={company.links.twoGis}

@@ -12,7 +12,7 @@ export default function Hero() {
 				<div className='hero__content'>
 					<div className='hero__eyebrow'>
 						<span className='hero__line' />
-						Натяжные потолки
+						Натяжные потолки в Оренбурге
 					</div>
 
 					<h1 className='hero__title' tabIndex={-1}>

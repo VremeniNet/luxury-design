@@ -6,8 +6,8 @@ backend:
   auth_methods:
     - token
 
-site_url: https://vremeninet.github.io/luxury-design/
-display_url: https://vremeninet.github.io/luxury-design/
+site_url: https://luxurydesign56.ru/
+display_url: https://luxurydesign56.ru/
 
 media_folder: /public/images/portfolio
 public_folder: /images/portfolio
